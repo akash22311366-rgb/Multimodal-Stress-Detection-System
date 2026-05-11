@@ -1,0 +1,42 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# .dockerignore – exclude files not needed inside the production image
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Python bytecode / caches
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+*.egg-info/
+.eggs/
+
+# Training datasets (large – not needed at inference time)
+Audio_Model/Datasets/
+Audio_Model/Sample_Audio/
+
+# Feature cache (can be regenerated; saves 27 MB)
+Audio_Model/ravdess_features_cache.npz
+
+# Notebooks
+**/*.ipynb
+
+# Temp / recorded files produced at runtime
+temp_audio.wav
+Video_Model/stress_detection_output_*.mp4
+
+# Git / CI artefacts
+.git/
+.github/
+*.md
+
+# Local dev tooling
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

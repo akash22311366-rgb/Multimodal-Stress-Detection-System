@@ -1,0 +1,57 @@
+# =============================================================================
+#  docker-compose.yml – Local dev & staging convenience wrapper
+# =============================================================================
+version: "3.9"
+
+services:
+  stress-monitor:
+    image: stress-monitor:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # Pass build-time args for tagging in CI
+      args:
+        BUILDKIT_INLINE_CACHE: 1
+    container_name: stress_monitor_app
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      - HEADLESS=1
+      - PYTHONUNBUFFERED=1
+
+    # ── Resource limits (tune for your host) ────────────────
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+    # ── Health check mirrors Dockerfile HEALTHCHECK ─────────
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+    # ── Optional: expose webcam on Linux ────────────────────
+    # Uncomment the lines below on a Linux host to pass through
+    # the webcam device. Not supported on Windows Docker Desktop.
+    # devices:
+    #   - /dev/video0:/dev/video0
+
+    # ── Optional: expose microphone on Linux ─────────────────
+    # group_add:
+    #   - audio
+    # devices:
+    #   - /dev/snd:/dev/snd
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

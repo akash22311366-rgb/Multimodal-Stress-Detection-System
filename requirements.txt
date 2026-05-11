@@ -1,0 +1,29 @@
+# ─────────────────────────────────────────────
+#  Multimodal Stress Monitor – Python deps
+#  Pinned for reproducible, production builds
+#  NOTE: dlib is installed as a separate Docker
+#        layer (see Dockerfile) for better caching
+# ─────────────────────────────────────────────
+
+# Web framework
+streamlit==1.33.0
+
+# Audio I/O
+sounddevice==0.4.6
+wavio==0.0.8
+librosa==0.10.1
+soundfile==0.12.1
+
+# Numerical / ML core
+numpy==1.26.4
+scipy==1.13.0
+pandas==2.2.2
+scikit-learn==1.4.2
+imbalanced-learn==0.12.2
+joblib==1.4.0
+
+# Computer Vision (headless = no Qt/GTK display libs needed)
+opencv-python-headless==4.9.0.80
+
+# Optional – gracefully skipped if absent at runtime
+xgboost==2.0.3
